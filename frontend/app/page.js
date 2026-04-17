@@ -47,27 +47,27 @@ export default function Home() {
         <ParticleNetwork />
         
         {/* Foreground Content Wrapper */}
-        <div className="container" style={{ position: 'relative', zIndex: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center', marginTop: '2rem' }}>
+        <div className="container grid-2" style={{ position: 'relative', zIndex: 10, gap: '4rem', alignItems: 'center', marginTop: '2rem' }}>
           
           {/* Left Text */}
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.div variants={fadeInUp} className="pill-badge" style={{ marginBottom: '2rem' }}>
               <div className="status-dot"></div>
-              PREMIER AUTOMATION AGENCY
+              PREMIER DIGITAL AGENCY
             </motion.div>
             <motion.h1 variants={fadeInUp} style={{ marginBottom: '1.5rem' }}>
-              We build systems that <br />
-              <span className="italic-serif" style={{ color: 'var(--secondary)' }}>run your business.</span>
+              We build digital solutions that <br />
+              <span className="italic-serif" style={{ color: 'var(--secondary)' }}>grow your business.</span>
             </motion.h1>
             <motion.p variants={fadeInUp} style={{ marginBottom: '2.5rem', fontSize: '1.125rem', maxWidth: '90%', color: 'var(--text-muted)' }}>
-              Quikwink engineers bespoke automation pipelines and custom operational agent. We replace manual workflows with reliable, scalable infrastructure.
+              Quikwink engineers custom AI solutions, smart automated systems, and high-performance applications tailored to your business. We replace heavy operational costs with intelligent, automated technology turning your technical bottlenecks into scalable profit centers.
             </motion.p>
-            <motion.div variants={fadeInUp} style={{ display: 'flex', gap: '1rem' }}>
-              <a href="#contact" className="btn btn-primary">
-                Book a Consultation <ArrowRight size={18} style={{ marginLeft: '0.5rem' }} />
+            <motion.div variants={fadeInUp} style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+              <a href="#contact" className="btn btn-primary" style={{ textAlign: 'center' }}>
+                Book a Consultation <ArrowRight size={18} style={{ marginLeft: '0.5rem', flexShrink: 0 }} />
               </a>
-              <a href="#services" className="btn btn-outline">
-                View Capabilities
+              <a href="#services" className="btn btn-outline" style={{ textAlign: 'center' }}>
+                See How We Scale Businesses
               </a>
             </motion.div>
           </motion.div>
@@ -87,20 +87,20 @@ export default function Home() {
               <span style={{ marginLeft: '1rem', fontSize: '0.8rem', color: '#666', fontFamily: 'monospace' }}>quikwink-ai-terminal</span>
             </div>
             <div style={{ padding: '2rem', fontFamily: 'monospace', color: '#e5e5e5', lineHeight: 1.8, fontSize: '0.9rem' }}>
-              <p><span style={{ color: '#c084fc' }}>{'>'}</span> Initializing Neural Network...</p>
+              <p><span style={{ color: '#c084fc' }}>{'>'}</span> Analyzing operational inefficiencies...</p>
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }} style={{ marginTop: '1rem' }}>
-                <span style={{ color: '#22d3ee' }}>{'>'}</span> Connecting to enterprise data stream... <span style={{ color: '#9ca3af' }}>[OK]</span>
+                <span style={{ color: '#22d3ee' }}>{'>'}</span> Found 40% manual overhead reduction potential. <span style={{ color: '#9ca3af' }}>[OK]</span>
               </motion.p>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5 }} style={{ marginTop: '1rem' }}>
-                <p><span style={{ color: '#22d3ee' }}>{'>'}</span> Deploying AI Agent Architecture:</p>
+                <p><span style={{ color: '#22d3ee' }}>{'>'}</span> Deploying custom business automation:</p>
                 <div style={{ marginLeft: '0.5rem', marginTop: '1rem', paddingLeft: '1rem', borderLeft: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                    <div style={{ display: 'flex', justifyContent: 'space-between', backgroundColor: 'rgba(255,255,255,0.03)', padding: '0.5rem 1rem', borderRadius: '4px' }}>
-                     <span style={{ color: '#9ca3af' }}>Inference Speed</span>
-                     <span style={{ color: '#10b981' }}>24ms</span>
+                     <span style={{ color: '#9ca3af' }}>Time Saved (Monthly)</span>
+                     <span style={{ color: '#10b981' }}>+450 Hours</span>
                    </div>
                    <div style={{ display: 'flex', justifyContent: 'space-between', backgroundColor: 'rgba(255,255,255,0.03)', padding: '0.5rem 1rem', borderRadius: '4px' }}>
-                     <span style={{ color: '#9ca3af' }}>Accuracy Rating</span>
-                     <span style={{ color: '#10b981' }}>99.8%</span>
+                     <span style={{ color: '#9ca3af' }}>Projected Annual Savings</span>
+                     <span style={{ color: '#10b981' }}>$140,000+</span>
                    </div>
                 </div>
               </motion.div>
@@ -122,14 +122,14 @@ export default function Home() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
             {[
-              { icon: <Cpu size={28} color="var(--primary)" />, title: 'AI Development', desc: 'End-to-end artificial intelligence solutions customized for your unique proprietary business logic.' },
-              { icon: <Braces size={28} color="var(--primary)" />, title: 'Application Development', desc: 'High-performance web and mobile platforms engineered for extreme frontend scalability.' },
-              { icon: <Sparkles size={28} color="var(--primary)" />, title: 'Generative AI', desc: 'Automate content, images, and complex logic flows seamlessly right into your daily operations.' },
-              { icon: <Server size={28} color="var(--primary)" />, title: 'AI Agents', desc: 'Persistent background workers that handle customer support, data-scraping, and routing independently.' },
-              { icon: <Lightbulb size={28} color="var(--primary)" />, title: 'AI Consulting', desc: 'Strategic guidance to identify high-ROI automation vectors and scalable integration paths.' },
-              { icon: <ShieldCheck size={28} color="var(--primary)" />, title: 'Secure Deployment', desc: 'SOC2 compliant private VPC deployments locking down granular access control for sensitive data.' },
-              { icon: <SlidersHorizontal size={28} color="var(--primary)" />, title: 'Model Fine-Tuning', desc: 'Custom training of foundational LLMs tailored specifically to index against your internal dataset.' },
-              { icon: <Layers size={28} color="var(--primary)" />, title: 'Full-Stack Dev', desc: 'Custom tailored SaaS platforms built entirely on modern Next.js schemas.' }
+              { icon: <Cpu size={28} color="var(--primary)" />, title: 'AI Automations & Agents', desc: 'Smart AI workers that can handle customer support, schedule bookings, and process data 24/7 without human intervention, saving you thousands in payroll.' },
+              { icon: <Sparkles size={28} color="var(--primary)" />, title: 'Generative AI Solutions', desc: 'Custom tools that automatically write reports, generate marketing content, or analyze documents tailored to your brand to drastically accelerate output.' },
+              { icon: <Lightbulb size={28} color="var(--primary)" />, title: 'Predictive Analytics', desc: 'Machine learning systems that analyze your business data to predict trends, find hidden insights, and uncover entirely new revenue streams.' },
+              { icon: <Server size={28} color="var(--primary)" />, title: 'AI-Powered Workflows', desc: 'Upgrade your existing operations by integrating AI to read invoices, route emails, and cut your manual workload and human error in half.' },
+              { icon: <ShieldCheck size={28} color="var(--primary)" />, title: 'Custom AI Training', desc: 'We securely train specialized AI models exclusively on your private company policies and data so it understands your business perfectly.' },
+              { icon: <Braces size={28} color="var(--primary)" />, title: 'Web Applications', desc: 'Fast, secure, and highly scalable web platforms engineered from scratch to handle thousands of users effortlessly as your business grows.' },
+              { icon: <SlidersHorizontal size={28} color="var(--primary)" />, title: 'Mobile Apps', desc: 'Engaging, cross-platform mobile experiences that bring your services directly into the pockets of your audience, driving higher retention.' },
+              { icon: <Layers size={28} color="var(--primary)" />, title: 'E-Commerce Platforms', desc: 'Custom online stores optimized for insane speed, secure payment flows, and maximizing your daily conversions and sales revenue.' }
             ].map((service, i) => (
               <motion.div 
                 key={i} 
@@ -159,11 +159,11 @@ export default function Home() {
           <h2 style={{ marginBottom: '4rem' }}>Path to <span className="italic-serif text-muted" style={{ color: 'var(--text-muted)' }}>AI Adoption</span></h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2.5rem' }}>
             {[
-              { step: '01', title: 'Discovery & Audit', text: 'Deep dive into your operations to identify high-ROI automation bottlenecks.' },
-              { step: '02', title: 'System Architecture', text: 'Blueprint mapping serverless logic, database schemas, and LLM chains.' },
-              { step: '03', title: 'Agile Development', text: 'Building the staging environment with weekly iterative sprint deliverables.' },
-              { step: '04', title: 'Rigorous QA Testing', text: 'Automated load testing and AI hallucination validation for reliability.' },
-              { step: '05', title: 'Deployment Live', text: 'Seamless CI/CD deployment into the cloud with persistent monitoring.' }
+              { step: '01', title: 'Discovery & Strategy', text: 'We sit down with you to understand your exact business goals and map out a practical digital strategy.' },
+              { step: '02', title: 'Design & Blueprint', text: 'We design the user experience and create visual prototypes so you know exactly how it will look and feel.' },
+              { step: '03', title: 'Custom Development', text: 'Our team codes your solution from scratch, keeping you updated with transparent progress at every milestone.' },
+              { step: '04', title: 'Rigorous Testing', text: 'We test your product across all devices to ensure it is bug-free, lightning-fast, and easy to use.' },
+              { step: '05', title: 'Launch & Support', text: 'We handle the deployment and provide ongoing maintenance to keep your platform running smoothly 24/7.' }
             ].map((item, index) => (
               <div key={index} style={{ borderTop: '2px solid var(--card-border)', paddingTop: '2rem' }}>
                 <div style={{ fontSize: '1.75rem', color: 'var(--primary)', fontWeight: 300, fontFamily: 'var(--font-playfair)', marginBottom: '1rem' }}>{item.step}</div>
@@ -177,46 +177,69 @@ export default function Home() {
 
       {/* Engineering Stats Section */}
       <section id="engineering" className="section" style={{ backgroundColor: '#050505', borderTop: '1px solid var(--card-border)', borderBottom: '1px solid var(--card-border)' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
+        <div className="container grid-2" style={{ gap: '5rem', alignItems: 'center' }}>
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-            <h2 style={{ marginBottom: '1.5rem', fontSize: '2.5rem', lineHeight: 1.2 }}>Why Business choose <span className="gradient-text">Quikwink team</span></h2>
+            <h2 style={{ marginBottom: '1.5rem', fontSize: '2.5rem', lineHeight: 1.2 }}>Why Businesses choose <span className="gradient-text">Quikwink team</span></h2>
             <p style={{ marginBottom: '3rem', color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              We don't just build models; we build production-ready systems that generate immediate ROI and require minimal maintenance.
+              We don't just write code; we build reliable digital systems that generate immediate value and require zero technical headaches on your end.
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(200px, 1fr) minmax(200px, 1fr)', gap: '2.5rem' }}>
+            <div className="grid-2" style={{ gap: '2.5rem' }}>
               <div>
                 <div style={{ width: '40px', height: '40px', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                   <Zap size={20} color="#fff" />
                 </div>
-                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Unmatched Speed</h4>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>Launch MVPs in weeks, not months. Our pre-built AI components accelerate development.</p>
+                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Fast Delivery</h4>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>We turn your ideas into reality in weeks, not months, getting your business to market much faster.</p>
               </div>
               <div>
                 <div style={{ width: '40px', height: '40px', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                   <TrendingUp size={20} color="#fff" />
                 </div>
-                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Infinite Scalability</h4>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>From 100 to 1M+ requests, our infrastructure scales automatically without latency spikes.</p>
+                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Built to Grow</h4>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>No matter how many new customers you get, our platforms handle the traffic effortlessly.</p>
               </div>
               <div>
                 <div style={{ width: '40px', height: '40px', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                   <ShieldCheck size={20} color="#fff" />
                 </div>
-                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Enterprise Security</h4>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>SOC2 compliant, private VPC deployments, and granular access controls for sensitive data.</p>
+                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Absolute Security</h4>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>We treat your data safely with enterprise-level security rules built-in from day one to protect your privacy.</p>
               </div>
               <div>
                 <div style={{ width: '40px', height: '40px', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
                   <Wallet size={20} color="#fff" />
                 </div>
-                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Cost Efficiency</h4>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>Optimized model routing and caching reduce your API and inference costs by up to 60%.</p>
+                <h4 style={{ color: '#fff', marginBottom: '0.75rem', fontSize: '1.1rem' }}>Cost Effective</h4>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>We build smart systems that reduce your operational costs and pay for themselves over time.</p>
               </div>
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
              <LiveApiChart />
           </motion.div>
+        </div>
+      </section>
+
+      {/* Business Impact by the Numbers */}
+      <section className="section" style={{ padding: '4rem 0' }}>
+        <div className="container">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem', textAlign: 'center' }}>
+            <div className="glass-card" style={{ padding: '2.5rem 2rem', borderTop: '2px solid rgba(168, 85, 247, 0.5)' }}>
+              <h3 style={{ fontSize: '3rem', color: '#fff', marginBottom: '0.5rem', fontWeight: 700 }}>40%</h3>
+              <p style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '1.1rem', marginBottom: '0.5rem' }}>Reduction in Overhead</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Average cut in manual operational costs across our clients.</p>
+            </div>
+            <div className="glass-card" style={{ padding: '2.5rem 2rem', borderTop: '2px solid rgba(34, 211, 238, 0.5)' }}>
+              <h3 style={{ fontSize: '3rem', color: '#fff', marginBottom: '0.5rem', fontWeight: 700 }}>24/7</h3>
+              <p style={{ color: '#22d3ee', fontWeight: 600, fontSize: '1.1rem', marginBottom: '0.5rem' }}>Scalable Runtime</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Intelligent AI systems that work around the clock without breaks.</p>
+            </div>
+            <div className="glass-card" style={{ padding: '2.5rem 2rem', borderTop: '2px solid rgba(16, 185, 129, 0.5)' }}>
+              <h3 style={{ fontSize: '3rem', color: '#fff', marginBottom: '0.5rem', fontWeight: 700 }}>3x</h3>
+              <p style={{ color: '#10b981', fontWeight: 600, fontSize: '1.1rem', marginBottom: '0.5rem' }}>Faster Time-to-Market</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Accelerated development cycles compared to traditional in-house hiring.</p>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { LayoutDashboard, FileText, MessageSquare, LogOut, Briefcase, Users } from 'lucide-react';
+import { LayoutDashboard, FileText, MessageSquare, LogOut, Briefcase, Users, Layers } from 'lucide-react';
 import '../globals.css';
 
 export default function AdminLayout({ children }) {
@@ -34,16 +34,17 @@ export default function AdminLayout({ children }) {
     { label: 'Testimonials', href: '/admin/testimonials', icon: <MessageSquare size={20} /> },
     { label: 'Partners', href: '/admin/partners', icon: <Briefcase size={20} /> },
     { label: 'Clients', href: '/admin/clients', icon: <Users size={20} /> },
+    { label: 'Tech Stack', href: '/admin/techs', icon: <Layers size={20} /> },
   ];
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--background)', position: 'relative', overflow: 'hidden' }}>
+    <div className="admin-layout-wrapper" style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--background)', position: 'relative', overflow: 'hidden' }}>
       {/* Ambient Dashboard Glows */}
       <div className="glow-blob glow-purple" style={{ top: '-10%', left: '-10%', width: '600px', height: '600px', zIndex: 0 }}></div>
       <div className="glow-blob glow-cyan" style={{ bottom: '-10%', right: '-5%', width: '500px', height: '500px', zIndex: 0 }}></div>
       
       {/* Sidebar */}
-      <aside style={{ 
+      <aside className="admin-sidebar" style={{ 
         width: '260px', 
         backgroundColor: 'rgba(10, 10, 10, 0.4)', 
         backdropFilter: 'blur(24px)', 
@@ -118,7 +119,7 @@ export default function AdminLayout({ children }) {
       </aside>
 
       {/* Main Content */}
-      <main style={{ flex: 1, padding: '3rem 4rem', overflowY: 'auto', position: 'relative', zIndex: 10 }}>
+      <main className="admin-main" style={{ flex: 1, padding: '3rem 4rem', overflowY: 'auto', position: 'relative', zIndex: 10 }}>
         {children}
       </main>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Upload, X, CheckCircle, Loader, Image } from 'lucide-react';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000';
@@ -19,6 +19,15 @@ export default function CloudinaryUploader({ value, onChange, folder = 'quikwink
   const [preview, setPreview] = useState(value || null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef(null);
+
+  // Sync internal preview and status when parent resets the value to empty
+  useEffect(() => {
+    setPreview(value || null);
+    if (!value) {
+      setStatus('idle');
+      if (inputRef.current) inputRef.current.value = '';
+    }
+  }, [value]);
 
   const uploadFile = async (file) => {
     if (!file) return;

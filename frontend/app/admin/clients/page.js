@@ -78,7 +78,7 @@ export default function AdminClients() {
     <div>
       <h1 style={{ marginBottom: '2rem' }}>Trusted Clients</h1>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(350px, 1fr) 2fr', gap: '2rem' }}>
+      <div className="grid-2" style={{ gap: '2rem' }}>
         <div className="glass-card" style={{ alignSelf: 'start', padding: '2rem' }}>
           <h2 style={{ marginBottom: '1.5rem', color: '#fff', fontSize: '1.25rem' }}>{isEditing ? 'Edit' : 'Add New'} Client</h2>
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -111,45 +111,47 @@ export default function AdminClients() {
         <div className="glass-card" style={{ padding: '2rem' }}>
           <h2 style={{ marginBottom: '1.5rem', color: '#fff', fontSize: '1.25rem' }}>All Clients</h2>
           {loading ? <p>Loading...</p> : (
-            <table style={{ width: '100%', borderCollapse: 'collapse', color: '#ccc' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--card-border)', textAlign: 'left', color: 'var(--text-muted)' }}>
-                  <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Client</th>
-                  <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Logo</th>
-                  <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Website</th>
-                  <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Status</th>
-                  <th style={{ padding: '1rem 0.5rem', textAlign: 'right', fontWeight: 500 }}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {clients.map(item => (
-                  <tr key={item._id} style={{ borderBottom: '1px solid var(--card-border)' }}>
-                    <td style={{ padding: '1rem 0.5rem' }}>
-                      <div style={{ fontWeight: 500, color: '#fff' }}>{item.name}</div>
-                    </td>
-                    <td style={{ padding: '1rem 0.5rem' }}>
-                      {item.logoUrl
-                        ? <img src={item.logoUrl} alt={item.name} style={{ height: '32px', maxWidth: '80px', objectFit: 'contain', filter: 'grayscale(100%) brightness(1.2)' }} />
-                        : <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>No logo</span>}
-                    </td>
-                    <td style={{ padding: '1rem 0.5rem' }}>
-                      {item.websiteUrl
-                        ? <a href={item.websiteUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--secondary)', fontSize: '0.8rem', textDecoration: 'none' }}>Visit ↗</a>
-                        : <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>—</span>}
-                    </td>
-                    <td style={{ padding: '1rem 0.5rem' }}>
-                      <span style={{ padding: '0.25rem 0.75rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600, backgroundColor: item.isVisible ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)', color: item.isVisible ? '#10b981' : '#ef4444' }}>
-                        {item.isVisible ? 'Visible' : 'Hidden'}
-                      </span>
-                    </td>
-                    <td style={{ padding: '1rem 0.5rem', textAlign: 'right' }}>
-                      <button onClick={() => handleEdit(item)} style={{ color: 'var(--secondary)', marginRight: '1rem', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 500, fontSize: '0.9rem' }}>Edit</button>
-                      <button onClick={() => handleDelete(item._id)} style={{ color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 500, fontSize: '0.9rem' }}>Delete</button>
-                    </td>
+            <div className="table-responsive">
+              <table style={{ width: '100%', borderCollapse: 'collapse', color: '#ccc' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--card-border)', textAlign: 'left', color: 'var(--text-muted)' }}>
+                    <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Client</th>
+                    <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Logo</th>
+                    <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Website</th>
+                    <th style={{ padding: '1rem 0.5rem', fontWeight: 500 }}>Status</th>
+                    <th style={{ padding: '1rem 0.5rem', textAlign: 'right', fontWeight: 500 }}>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {clients.map(item => (
+                    <tr key={item._id} style={{ borderBottom: '1px solid var(--card-border)' }}>
+                      <td style={{ padding: '1rem 0.5rem' }}>
+                        <div style={{ fontWeight: 500, color: '#fff', minWidth: '120px' }}>{item.name}</div>
+                      </td>
+                      <td style={{ padding: '1rem 0.5rem' }}>
+                        {item.logoUrl
+                          ? <img src={item.logoUrl} alt={item.name} style={{ height: '32px', maxWidth: '80px', objectFit: 'contain', filter: 'grayscale(100%) brightness(1.2)' }} />
+                          : <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>No logo</span>}
+                      </td>
+                      <td style={{ padding: '1rem 0.5rem' }}>
+                        {item.websiteUrl
+                          ? <a href={item.websiteUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--secondary)', fontSize: '0.8rem', textDecoration: 'none' }}>Visit ↗</a>
+                          : <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>—</span>}
+                      </td>
+                      <td style={{ padding: '1rem 0.5rem' }}>
+                        <span style={{ padding: '0.25rem 0.75rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600, backgroundColor: item.isVisible ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)', color: item.isVisible ? '#10b981' : '#ef4444', minWidth: '60px', display: 'inline-block', textAlign: 'center' }}>
+                          {item.isVisible ? 'Visible' : 'Hidden'}
+                        </span>
+                      </td>
+                      <td style={{ padding: '1rem 0.5rem', textAlign: 'right', minWidth: '140px' }}>
+                        <button onClick={() => handleEdit(item)} style={{ color: 'var(--secondary)', marginRight: '1rem', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 500, fontSize: '0.9rem' }}>Edit</button>
+                        <button onClick={() => handleDelete(item._id)} style={{ color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 500, fontSize: '0.9rem' }}>Delete</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       </div>

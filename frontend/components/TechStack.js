@@ -1,34 +1,38 @@
 "use client";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-const techs1 = [
-  { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-  { name: 'Next.js', icon: 'https://upload.wikimedia.org/wikipedia/commons/8/8e/Nextjs-logo.svg', invertDark: true },
-  { name: 'Vue.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg' },
-  { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-  { name: 'Nest.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg' },
-  { name: 'Swift', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg' },
-  { name: 'Kotlin', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg' },
-  { name: 'Figma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg' },
-];
-
-const techs2 = [
-  { name: 'Flutter', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg' },
-  { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', invertDark: true },
-  { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg' },
-  { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-  { name: 'Go', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg' },
-  { name: 'Kubernetes', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg' }
-];
-
 export default function TechStack() {
+  const [techs, setTechs] = useState([]);
   const [activeTech, setActiveTech] = useState(null);
+
+  useEffect(() => {
+    const fetchTechs = async () => {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'}/api/tech/list`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        const data = await res.json();
+        if (data.success && data.data) {
+          setTechs(data.data.filter(t => t.isVisible));
+        }
+      } catch (err) {
+        console.error("Failed to fetch tech stack:", err);
+      }
+    };
+    fetchTechs();
+  }, []);
+
+  if (!techs || techs.length === 0) return null;
+
+  // Split into two sub-arrays for two rows display, or let flex-wrap handle it naturally.
+  // Using generic flex-wrap to make it dynamic and responsive.
 
   const renderTechCard = (tech) => {
     const isActive = activeTech === tech.name;
     
-    // For logos that are pure black by default in devicons, we slightly invert them to be visible on dark mode when active
+    // Invert to white logo for visibility if requested and when active
     const activeFilter = tech.invertDark 
         ? 'brightness(0) invert(1)' 
         : 'none';
@@ -37,7 +41,7 @@ export default function TechStack() {
 
     return (
       <div 
-        key={tech.name}
+        key={tech._id || tech.name}
         onMouseEnter={() => setActiveTech(tech.name)}
         onMouseLeave={() => setActiveTech(null)}
         style={{
@@ -58,7 +62,7 @@ export default function TechStack() {
         }}
       >
         <img 
-          src={tech.icon} 
+          src={tech.logoUrl} 
           alt={tech.name} 
           style={{
             height: '44px',
@@ -72,7 +76,8 @@ export default function TechStack() {
           fontSize: '0.85rem', 
           color: isActive ? '#fff' : 'var(--text-muted)',
           fontWeight: isActive ? 600 : 400,
-          transition: 'all 0.3s ease'
+          transition: 'all 0.3s ease',
+          textAlign: 'center'
         }}>
           {tech.name}
         </span>
@@ -87,16 +92,8 @@ export default function TechStack() {
           Cutting-edge tools and frameworks we use to build exceptional solutions
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-          {/* Row 1 */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
-            {techs1.map(renderTechCard)}
-          </div>
-          
-          {/* Row 2 */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
-            {techs2.map(renderTechCard)}
-          </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem', maxWidth: '1000px', margin: '0 auto' }}>
+          {techs.map(renderTechCard)}
         </div>
       </div>
     </section>

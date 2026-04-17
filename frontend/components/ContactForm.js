@@ -76,7 +76,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
       {/* Row 1: Name + Phone */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+      <div className="grid-2" style={{ gap: '1rem' }}>
         <div>
           <label style={labelStyle} htmlFor="from_name">Full Name</label>
           <input

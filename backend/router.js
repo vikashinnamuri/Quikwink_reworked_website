@@ -7,6 +7,7 @@ import partnercontroller from './controller/PartnerController.js';
 import { upload, uploadImage, deleteImage } from './controller/UploadController.js';
 import CMSController from './controller/CMSController.js';
 import clientcontroller from './controller/ClientController.js';
+import techcontroller from './controller/TechController.js';
 import { requireAuth } from './middleware/authMiddleware.js';
 import { responsedata } from './methods.js';
 
@@ -42,6 +43,7 @@ const blogs = new blogcontroller();
 const testimonials = new testimonialcontroller();
 const partners = new partnercontroller();
 const clients = new clientcontroller();
+const techs = new techcontroller();
 
 // Aggressive Auth Limiter
 const loginLimiter = rateLimit({
@@ -81,6 +83,12 @@ router.post('/clients/list', optionalAuth, clients.getClients.bind(clients), res
 router.post('/clients/create', requireAuth, clients.createClient.bind(clients), responsedata);
 router.post('/clients/update', requireAuth, clients.updateClient.bind(clients), responsedata);
 router.post('/clients/delete', requireAuth, clients.deleteClient.bind(clients), responsedata);
+
+// --- Tech Stack Routes ---
+router.post('/tech/list', optionalAuth, techs.getTechs.bind(techs), responsedata);
+router.post('/tech/create', requireAuth, techs.createTech.bind(techs), responsedata);
+router.post('/tech/update', requireAuth, techs.updateTech.bind(techs), responsedata);
+router.post('/tech/delete', requireAuth, techs.deleteTech.bind(techs), responsedata);
 
 // --- Cloudinary Upload Routes ---
 // multipart/form-data with field name 'file'
